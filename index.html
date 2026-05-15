@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบฟอร์มสัมภาษณ์ – Sales Supervisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e36;
+    --navy-mid: #1a2f4e;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f8f4ed;
+    --cream-dark: #ede8df;
+    --text: #1a1a2e;
+    --text-light: #5a6275;
+    --border: #d5cfc4;
+    --white: #ffffff;
+    --green: #2d7a4f;
+    --red: #b83232;
+    --section-gap: 2.5rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sarabun', sans-serif; background: #e8e4dd; color: var(--text); min-height: 100vh; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--navy);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 1rem; }
+  .topbar-title { color: var(--gold); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.06em; }
+  .candidate-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tab {
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.6);
+    background: transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tab:hover:not(.active) { border-color: rgba(255,255,255,0.5); color: white; }
+  .tab-add {
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: 1.5px dashed rgba(201,168,76,0.5);
+    color: rgba(201,168,76,0.7);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .tab-add:hover { border-color: var(--gold); color: var(--gold); }
+  .topbar-right { display: flex; gap: 0.5rem; }
+  .btn-top {
+    padding: 0.38rem 0.9rem;
+    border-radius: 4px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .btn-ghost { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.15); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); color: white; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-danger { background: rgba(184,50,50,0.15); color: #e07070; border: 1px solid rgba(184,50,50,0.3); }
+  .btn-danger:hover { background: rgba(184,50,50,0.25); }
+
+  /* ===== SUMMARY BAR ===== */
+  .summary-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+    display: flex; gap: 2rem; align-items: center;
+    font-size: 0.78rem;
+  }
+  .summary-item { display: flex; align-items: center; gap: 0.4rem; color: var(--text-light); }
+  .summary-item strong { color: var(--text); font-weight: 700; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-green { background: #2d7a4f; }
+  .dot-orange { background: #c97c2d; }
+  .dot-red { background: #b83232; }
+  .dot-gray { background: #aaa; }
+
+  /* ===== PAGE ===== */
+  .page { max-width: 860px; margin: 2rem auto; background: var(--white); box-shadow: 0 8px 48px rgba(15,30,54,0.12); }
+
+  /* ===== HEADER ===== */
+  .header { background: var(--navy); padding: 2.5rem 3.5rem 2rem; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.2); }
+  .header::after { content: ''; position: absolute; bottom: -40px; left: 40%; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.12); }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+  .badge { background: var(--gold); color: var(--navy); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 2px; }
+  .doc-no { color: rgba(255,255,255,0.35); font-size: 0.72rem; letter-spacing: 0.08em; }
+  .header h1 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.8rem; line-height: 1.2; margin-bottom: 0.3rem; }
+  .header h1 span { color: var(--gold); }
+  .header-sub { color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 300; }
+  .candidate-indicator { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+  .candidate-badge { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold); font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 12px; letter-spacing: 0.04em; }
+
+  /* ===== META GRID ===== */
+  .meta-grid { background: var(--cream); border-bottom: 1px solid var(--border); padding: 1.5rem 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem 2rem; }
+  .meta-item label { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.35rem; }
+  .meta-item input { width: 100%; border: none; border-bottom: 1.5px solid var(--border); background: transparent; font-family: 'Sarabun', sans-serif; font-size: 0.88rem; color: var(--text); padding: 0.25rem 0; outline: none; transition: border-color 0.2s; }
+  .meta-item input:focus { border-bottom-color: var(--gold); }
+  .meta-item input::placeholder { color: #bbb; }
+
+  /* ===== BODY ===== */
+  .body { padding: 2rem 3.5rem 2.5rem; }
+  .section { margin-bottom: var(--section-gap); }
+  .section-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.4rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--cream-dark); }
+  .section-num { width: 28px; height: 28px; background: var(--navy); color: var(--gold); border-radius: 50%; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); }
+  .q-block { margin-bottom: 1.3rem; }
+  .q-label { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 0.45rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+  .q-num { color: var(--gold); font-weight: 700; font-size: 0.78rem; min-width: 1.4rem; margin-top: 1px; }
+  textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 4px; font-family: 'Sarabun', sans-serif; font-size: 0.86rem; color: var(--text); padding: 0.55rem 0.75rem; resize: vertical; min-height: 60px; outline: none; background: var(--cream); transition: border-color 0.2s, background 0.2s; line-height: 1.6; }
+  textarea:focus { border-color: var(--gold); background: var(--white); }
+  textarea::placeholder { color: #c0bab0; font-size: 0.8rem; }
+  .rating-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.45rem; }
+  .rating-label { font-size: 0.7rem; color: var(--text-light); min-width: 50px; }
+  .stars { display: flex; gap: 0.25rem; }
+  .star { width: 24px; height: 24px; border: 1.5px solid var(--border); border-radius: 3px; background: var(--cream); font-size: 0.8rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; color: #ccc; user-select: none; }
+  .star:hover, .star.active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .divider { border: none; border-top: 1px dashed var(--border); margin: 1.4rem 0; }
+
+  /* ===== SCORE BOX ===== */
+  .score-box { background: var(--navy); border-radius: 6px; padding: 1.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: var(--section-gap); }
+  .score-item { text-align: center; }
+  .score-item label { display: block; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 0.45rem; }
+  .score-item select, .score-item input[type="text"] { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; color: var(--white); font-family: 'Sarabun', sans-serif; font-size: 0.88rem; padding: 0.45rem 0.7rem; outline: none; text-align: center; transition: border-color 0.2s; }
+  .score-item select:focus, .score-item input[type="text"]:focus { border-color: var(--gold); }
+  .score-item select option { background: var(--navy-mid); color: white; }
+  .remark-area textarea { min-height: 80px; }
+
+  /* ===== SIG ===== */
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+  .sig-box { text-align: center; }
+  .sig-line { border-bottom: 1.5px solid var(--border); height: 50px; margin-bottom: 0.5rem; }
+  .sig-desc { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 8px; padding: 2rem; width: 480px; max-width: 95vw; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .modal h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .modal p { color: var(--text-light); font-size: 0.84rem; margin-bottom: 1.2rem; }
+  .modal-field { margin-bottom: 1rem; }
+  .modal-field label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.4rem; }
+  .modal-field input { width: 100%; border: 1.5px solid var(--border); border-radius: 4px; font-family: 'Sarabun', sans-serif; font-size: 0.9rem; padding: 0.5rem 0.75rem; outline: none; transition: border-color 0.2s; }
+  .modal-field input:focus { border-color: var(--gold); }
+  .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem; }
+  .btn { padding: 0.5rem 1.2rem; border-radius: 4px; font-family: 'Sarabun', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--navy); color: var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: white; }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  /* ===== TOAST ===== */
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--navy); color: white; padding: 0.75rem 1.25rem; border-radius: 6px; font-size: 0.84rem; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999; border-left: 3px solid var(--gold); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media print {
+    body { background: white; }
+    .topbar, .summary-bar, .no-print { display: none !important; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    textarea { border: 1px solid #ccc !important; background: white !important; }
+    .score-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar no-print">
+  <div class="topbar-left">
+    <span class="topbar-title">📋 Sales Supervisor Interviews</span>
+    <div class="candidate-tabs" id="candidateTabs"></div>
+    <button class="tab-add" onclick="openAddModal()">+ เพิ่มผู้สมัคร</button>
+  </div>
+  <div class="topbar-right">
+    <button class="btn-top btn-ghost" onclick="openEmailModal()">📧 ส่งอีเมล</button>
+    <button class="btn-top btn-ghost" onclick="exportJSON()">💾 Export JSON</button>
+    <button class="btn-top btn-gold" onclick="window.print()">🖨️ พิมพ์</button>
+    <button class="btn-top btn-danger" onclick="deleteCurrentCandidate()">🗑️ ลบ</button>
+  </div>
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar no-print" id="summaryBar"></div>
+
+<!-- PAGE -->
+<div class="page" id="formPage">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <span class="badge">Interview Form</span>
+      <span class="doc-no">HR-FORM-SS-001</span>
+    </div>
+    <h1>แบบบันทึกการสัมภาษณ์<br><span>Sales Supervisor</span></h1>
+    <p class="header-sub">กรุณากรอกข้อมูลให้ครบถ้วน · โปรดเก็บเอกสารนี้เป็นความลับ</p>
+    <div class="candidate-indicator">
+      <span class="candidate-badge" id="currentCandidateLabel">ผู้สมัคร #1</span>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <label>ชื่อ-นามสกุลผู้สมัคร</label>
+      <input type="text" id="m_name" placeholder="ระบุชื่อ-นามสกุล" oninput="saveField('m_name')">
+    </div>
+    <div class="meta-item">
+      <label>วันที่สัมภาษณ์</label>
+      <input type="text" id="m_date" placeholder="วว/ดด/ปปปป" oninput="saveField('m_date')">
+    </div>
+    <div class="meta-item">
+      <label>เวลา</label>
+      <input type="text" id="m_time" placeholder="เช่น 10:00 น." oninput="saveField('m_time')">
+    </div>
+    <div class="meta-item">
+      <label>ตำแหน่งที่สมัคร</label>
+      <input type="text" id="m_position" value="Sales Supervisor" oninput="saveField('m_position')">
+    </div>
+    <div class="meta-item">
+      <label>แผนก / ทีม</label>
+      <input type="text" id="m_dept" placeholder="ระบุแผนก" oninput="saveField('m_dept')">
+    </div>
+    <div class="meta-item">
+      <label>ผู้สัมภาษณ์</label>
+      <input type="text" id="m_interviewer" placeholder="ชื่อผู้สัมภาษณ์" oninput="saveField('m_interviewer')">
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- S1 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">1</div><span class="section-title">ประสบการณ์และพื้นฐาน</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q1</span> ช่วยเล่าประสบการณ์การทำงานด้านการขายที่ผ่านมาให้ฟังหน่อย และเคยดูแลทีมมากี่คน?</div>
+        <textarea id="q1" placeholder="บันทึกคำตอบ..." oninput="saveField('q1')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q1"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q2</span> ในตำแหน่งที่ผ่านมา คุณรับผิดชอบยอดขายเท่าไหร่ และสามารถทำได้ตามเป้าไหม?</div>
+        <textarea id="q2" placeholder="บันทึกคำตอบ..." oninput="saveField('q2')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q2"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q3</span> คุณเคยทำงานในอุตสาหกรรมหรือสินค้าประเภทไหนมาบ้าง?</div>
+        <textarea id="q3" placeholder="บันทึกคำตอบ..." oninput="saveField('q3')"></textarea>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- S2 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">2</div><span class="section-title">การบริหารทีม</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q4</span> คุณมีวิธีบริหารและกระตุ้นทีมขายอย่างไรให้ถึงเป้า?</div>
+        <textarea id="q4" placeholder="บันทึกคำตอบ..." oninput="saveField('q4')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q4"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q5</span> ถ้าพนักงานในทีมยอดตกหรือขาดแรงจูงใจ คุณจะจัดการอย่างไร?</div>
+        <textarea id="q5" placeholder="บันทึกคำตอบ..." oninput="saveField('q5')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q5"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q6</span> เคยมีความขัดแย้งในทีมไหม และแก้ไขอย่างไร?</div>
+        <textarea id="q6" placeholder="บันทึกคำตอบ..." oninput="saveField('q6')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q6"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q7</span> คุณ Coach หรือพัฒนาทักษะให้ทีมอย่างไร?</div>
+        <textarea id="q7" placeholder="บันทึกคำตอบ..." oninput="saveField('q7')"></textarea>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- S3 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">3</div><span class="section-title">การวางแผนและกลยุทธ์</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q8</span> คุณวางแผนการขายรายเดือน/รายไตรมาสอย่างไร?</div>
+        <textarea id="q8" placeholder="บันทึกคำตอบ..." oninput="saveField('q8')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q8"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q9</span> ใช้ข้อมูลหรือ KPI อะไรในการติดตามและวัดผลทีม?</div>
+        <textarea id="q9" placeholder="บันทึกคำตอบ..." oninput="saveField('q9')"></textarea>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q10</span> ถ้าได้รับเป้าขายที่สูงกว่าเดิม 30% คุณจะวางแผนอย่างไร?</div>
+        <textarea id="q10" placeholder="บันทึกคำตอบ..." oninput="saveField('q10')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q10"></div></div>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- S4 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">4</div><span class="section-title">การจัดการลูกค้า</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q11</span> คุณจัดการกับลูกค้ารายใหญ่หรือ Key Account อย่างไร?</div>
+        <textarea id="q11" placeholder="บันทึกคำตอบ..." oninput="saveField('q11')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q11"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q12</span> เคยเจอลูกค้าที่ยากหรือปฏิเสธไม่ยอมซื้อ แก้ปัญหาอย่างไร?</div>
+        <textarea id="q12" placeholder="บันทึกคำตอบ..." oninput="saveField('q12')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q12"></div></div>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- S5 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">5</div><span class="section-title">Situational / Behavioral</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q13</span> เล่าสถานการณ์ที่คุณพลิกสถานการณ์จากยอดขายตกให้กลับมาได้ให้ฟังหน่อย</div>
+        <textarea id="q13" placeholder="บันทึกคำตอบ..." style="min-height:75px" oninput="saveField('q13')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q13"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q14</span> เคยต้องตัดสินใจที่ยากในงานขายไหม ตัดสินใจอย่างไร?</div>
+        <textarea id="q14" placeholder="บันทึกคำตอบ..." oninput="saveField('q14')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q14"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q15</span> ถ้าลูกทีมไม่ทำตามระเบียบหรือขั้นตอนการขาย คุณจะทำอย่างไร?</div>
+        <textarea id="q15" placeholder="บันทึกคำตอบ..." oninput="saveField('q15')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q15"></div></div>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- S6 -->
+    <div class="section">
+      <div class="section-header"><div class="section-num">6</div><span class="section-title">ความเข้าใจธุรกิจและ Culture Fit</span></div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q16</span> ทำไมถึงสนใจตำแหน่งนี้กับบริษัทเรา?</div>
+        <textarea id="q16" placeholder="บันทึกคำตอบ..." oninput="saveField('q16')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q16"></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q17</span> คุณคิดว่า Sales Supervisor ที่ดีควรมีคุณสมบัติอะไรบ้าง?</div>
+        <textarea id="q17" placeholder="บันทึกคำตอบ..." oninput="saveField('q17')"></textarea>
+      </div>
+      <div class="q-block">
+        <div class="q-label"><span class="q-num">Q18</span> ในอีก 2–3 ปี คุณอยากเติบโตไปในทิศทางไหน?</div>
+        <textarea id="q18" placeholder="บันทึกคำตอบ..." oninput="saveField('q18')"></textarea>
+        <div class="rating-row"><span class="rating-label">คะแนน</span><div class="stars" id="s_q18"></div></div>
+      </div>
+    </div>
+    <hr class="divider">
+
+    <!-- SCORE -->
+    <div class="score-box">
+      <div class="score-item">
+        <label>คะแนนรวมภาพรวม (จาก 5)</label>
+        <input type="text" id="total_score" placeholder="เช่น 4.2" oninput="saveField('total_score'); updateSummary()">
+      </div>
+      <div class="score-item">
+        <label>ผลการพิจารณา</label>
+        <select id="result" onchange="saveField('result'); updateSummary()">
+          <option value="">-- เลือก --</option>
+          <option value="pass">✅ ผ่าน – เสนอรับเข้าทำงาน</option>
+          <option value="hold">⏳ รอพิจารณา – นัดสัมภาษณ์รอบ 2</option>
+          <option value="fail">❌ ไม่ผ่าน</option>
+        </select>
+      </div>
+      <div class="score-item">
+        <label>เงินเดือนที่เสนอ (บาท)</label>
+        <input type="text" id="salary" placeholder="ระบุจำนวน" oninput="saveField('salary')">
+      </div>
+    </div>
+
+    <!-- REMARK -->
+    <div class="section remark-area">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--gold);color:var(--navy);">✎</div>
+        <span class="section-title">ความเห็นและข้อสังเกตของผู้สัมภาษณ์</span>
+      </div>
+      <textarea id="remarks" placeholder="ระบุจุดเด่น จุดที่ควรพัฒนา หรือข้อสังเกตอื่น ๆ..." style="min-height:90px" oninput="saveField('remarks')"></textarea>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="sig-grid">
+      <div class="sig-box"><div class="sig-line"></div><div class="sig-desc">ลายเซ็นผู้สัมภาษณ์ / วันที่</div></div>
+      <div class="sig-box"><div class="sig-line"></div><div class="sig-desc">ลายเซ็นผู้อนุมัติ / วันที่</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD CANDIDATE MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h3>เพิ่มผู้สมัครใหม่</h3>
+    <p>กรอกชื่อผู้สมัครเพื่อเริ่มแบบฟอร์มใหม่ โดยข้อมูลผู้สมัครคนก่อนจะถูกบันทึกไว้</p>
+    <div class="modal-field">
+      <label>ชื่อ-นามสกุล (ไม่บังคับ)</label>
+      <input type="text" id="newCandidateName" placeholder="ระบุชื่อ หรือปล่อยว่าง">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeAddModal()">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="addCandidate()">+ เพิ่ม</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL MODAL -->
+<div class="modal-overlay" id="emailModal">
+  <div class="modal">
+    <h3>ส่งข้อมูลทางอีเมล</h3>
+    <p>ระบบจะเปิด Email Client ของคุณพร้อมข้อมูลสรุปผู้สมัครทุกคนในเนื้อหาอีเมล</p>
+    <div class="modal-field">
+      <label>อีเมลผู้รับ</label>
+      <input type="text" id="emailTo" placeholder="hr@company.com">
+    </div>
+    <div class="modal-field">
+      <label>หัวข้ออีเมล</label>
+      <input type="text" id="emailSubject" value="สรุปผลการสัมภาษณ์ตำแหน่ง Sales Supervisor">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeEmailModal()">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="sendEmail()">📧 เปิด Email Client</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA MODEL =====
+const RATED_FIELDS = ['q1','q2','q4','q5','q6','q8','q10','q11','q12','q13','q14','q15','q16','q18'];
+const TEXT_FIELDS   = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16','q17','q18','remarks','total_score','salary'];
+const META_FIELDS   = ['m_name','m_date','m_time','m_position','m_dept','m_interviewer'];
+const SELECT_FIELDS = ['result'];
+
+function emptyCandidate(name='') {
+  const d = { name };
+  [...TEXT_FIELDS, ...META_FIELDS, ...SELECT_FIELDS].forEach(f => d[f] = '');
+  d.m_position = 'Sales Supervisor';
+  if (name) d.m_name = name;
+  RATED_FIELDS.forEach(f => d['r_'+f] = 0);
+  return d;
+}
+
+let candidates = [emptyCandidate()];
+let currentIdx = 0;
+
+// ===== STAR RENDERING =====
+function renderStars() {
+  RATED_FIELDS.forEach(qid => {
+    const container = document.getElementById('s_'+qid);
+    if (!container) return;
+    container.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      const s = document.createElement('div');
+      s.className = 'star' + (i <= (candidates[currentIdx]['r_'+qid]||0) ? ' active' : '');
+      s.textContent = i;
+      s.onclick = () => rateField(qid, i);
+      container.appendChild(s);
+    }
+  });
+}
+
+function rateField(qid, val) {
+  candidates[currentIdx]['r_'+qid] = val;
+  renderStars();
+  autoCalcScore();
+}
+
+function autoCalcScore() {
+  const rated = RATED_FIELDS.filter(f => candidates[currentIdx]['r_'+f] > 0);
+  if (rated.length === 0) return;
+  const avg = rated.reduce((s,f) => s + candidates[currentIdx]['r_'+f], 0) / rated.length;
+  const el = document.getElementById('total_score');
+  el.value = avg.toFixed(1);
+  candidates[currentIdx]['total_score'] = el.value;
+  updateSummary();
+}
+
+// ===== FIELD SAVE =====
+function saveField(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  candidates[currentIdx][id] = el.value;
+  if (id === 'm_name') updateTabs();
+}
+
+// ===== LOAD CANDIDATE =====
+function loadCandidate(idx) {
+  currentIdx = idx;
+  const c = candidates[idx];
+  [...TEXT_FIELDS, ...META_FIELDS].forEach(f => {
+    const el = document.getElementById(f);
+    if (el) el.value = c[f] || '';
+  });
+  SELECT_FIELDS.forEach(f => {
+    const el = document.getElementById(f);
+    if (el) el.value = c[f] || '';
+  });
+  renderStars();
+  updateTabs();
+  updateSummary();
+  document.getElementById('currentCandidateLabel').textContent = `ผู้สมัคร #${idx+1}${c.m_name ? ' · '+c.m_name : ''}`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ===== TABS =====
+function updateTabs() {
+  const container = document.getElementById('candidateTabs');
+  container.innerHTML = '';
+  candidates.forEach((c, i) => {
+    const t = document.createElement('button');
+    t.className = 'tab' + (i === currentIdx ? ' active' : '');
+    t.textContent = c.m_name || `ผู้สมัคร #${i+1}`;
+    t.onclick = () => loadCandidate(i);
+    container.appendChild(t);
+  });
+}
+
+// ===== SUMMARY BAR =====
+function updateSummary() {
+  const bar = document.getElementById('summaryBar');
+  const total = candidates.length;
+  const pass  = candidates.filter(c => c.result === 'pass').length;
+  const hold  = candidates.filter(c => c.result === 'hold').length;
+  const fail  = candidates.filter(c => c.result === 'fail').length;
+  const pending = total - pass - hold - fail;
+  bar.innerHTML = `
+    <div class="summary-item"><strong>${total}</strong> ผู้สมัครทั้งหมด</div>
+    <div class="summary-item"><span class="dot dot-green"></span><strong>${pass}</strong> ผ่าน</div>
+    <div class="summary-item"><span class="dot dot-orange"></span><strong>${hold}</strong> รอพิจารณา</div>
+    <div class="summary-item"><span class="dot dot-red"></span><strong>${fail}</strong> ไม่ผ่าน</div>
+    <div class="summary-item"><span class="dot dot-gray"></span><strong>${pending}</strong> ยังไม่ตัดสิน</div>
+  `;
+}
+
+// ===== ADD CANDIDATE =====
+function openAddModal() { document.getElementById('addModal').classList.add('open'); setTimeout(()=>document.getElementById('newCandidateName').focus(),100); }
+function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+function addCandidate() {
+  const name = document.getElementById('newCandidateName').value.trim();
+  candidates.push(emptyCandidate(name));
+  document.getElementById('newCandidateName').value = '';
+  closeAddModal();
+  loadCandidate(candidates.length - 1);
+  showToast('✅ เพิ่มผู้สมัครใหม่แล้ว');
+}
+
+// ===== DELETE =====
+function deleteCurrentCandidate() {
+  if (candidates.length === 1) { showToast('⚠️ ต้องมีผู้สมัครอย่างน้อย 1 คน'); return; }
+  if (!confirm(`ลบ "${candidates[currentIdx].m_name || 'ผู้สมัคร #'+(currentIdx+1)}" ออกจากระบบ?`)) return;
+  candidates.splice(currentIdx, 1);
+  loadCandidate(Math.min(currentIdx, candidates.length-1));
+  showToast('🗑️ ลบผู้สมัครแล้ว');
+}
+
+// ===== EXPORT JSON =====
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(candidates, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `interview_sales_supervisor_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('💾 บันทึกไฟล์ JSON แล้ว');
+}
+
+// ===== EMAIL =====
+function openEmailModal() { document.getElementById('emailModal').classList.add('open'); }
+function closeEmailModal() { document.getElementById('emailModal').classList.remove('open'); }
+
+function sendEmail() {
+  const to      = document.getElementById('emailTo').value.trim();
+  const subject = document.getElementById('emailSubject').value.trim();
+  const resultLabel = { pass:'✅ ผ่าน', hold:'⏳ รอพิจารณา', fail:'❌ ไม่ผ่าน', '':'ยังไม่ตัดสิน' };
+
+  let body = `สรุปผลการสัมภาษณ์ตำแหน่ง Sales Supervisor\n`;
+  body += `วันที่ออกรายงาน: ${new Date().toLocaleDateString('th-TH')}\n`;
+  body += `${'='.repeat(50)}\n\n`;
+
+  candidates.forEach((c, i) => {
+    body += `ผู้สมัคร #${i+1}: ${c.m_name || '(ไม่ระบุชื่อ)'}\n`;
+    body += `วันที่สัมภาษณ์: ${c.m_date || '-'}  |  ผู้สัมภาษณ์: ${c.m_interviewer || '-'}\n`;
+    body += `คะแนนรวม: ${c.total_score || '-'}/5  |  ผล: ${resultLabel[c.result]||'ยังไม่ตัดสิน'}\n`;
+    if (c.salary) body += `เงินเดือนที่เสนอ: ${c.salary} บาท\n`;
+    if (c.remarks) body += `ความเห็น: ${c.remarks}\n`;
+    body += `\n`;
+  });
+
+  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  closeEmailModal();
+  showToast('📧 เปิด Email Client แล้ว');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ===== INIT =====
+renderStars();
+updateTabs();
+updateSummary();
+
+// Enter key in modal
+document.getElementById('newCandidateName').addEventListener('keydown', e => { if (e.key==='Enter') addCandidate(); });
+</script>
+</body>
+</html>
